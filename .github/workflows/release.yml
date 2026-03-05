@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+    
+    - name: Use Node.js 18.x
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18.x
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Run tests
+      run: npm test
+    
+    - name: Create Release
+      id: create_release
+      uses: softprops/action-gh-release@v1
+      with:
+        name: UI尼尔森分析技能 ${{ github.ref_name }}
+        body: |
+          ## 🎨 UI尼尔森分析技能 ${{ github.ref_name }}
+          
+          ### 新功能
+          - 详细更新内容请查看CHANGELOG.md
+          
+          ### 安装方式
+          ```bash
+          git clone https://github.com/${{ github.repository }}.git
+          cd ui-nielsen-analysis
+          ./install.sh
+          ```
+          
+          ### 文档
+          - [使用指南](SKILL.md)
+          - [API参考](docs/api-reference.md)
+          
+          ### 贡献者
+          感谢所有贡献者！
+        draft: false
+        prerelease: false
+        files: |
+          *.md
+          *.js
+          *.json
+          *.sh
+          examples/
+          docs/
+        token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,71 @@
+{
+  "name": "ui-nielsen-analysis-skill",
+  "version": "2.0.0",
+  "description": "专业UI尼尔森原则分析技能，支持可视化标注和详细评估报告",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "jest",
+    "lint": "eslint .",
+    "build": "node build.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "ui",
+    "ux",
+    "nielsen",
+    "analysis",
+    "annotation",
+    "design",
+    "usability",
+    "openclaw",
+    "skill"
+  ],
+  "author": "OpenClaw AI Assistant",
+  "license": "MIT",
+  "dependencies": {
+    "canvas": "^2.11.2",
+    "sharp": "^0.33.2",
+    "markdown-pdf": "^10.0.0",
+    "uuid": "^9.0.1",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.56.0",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/skills/ui-nielsen-analysis"
+  },
+  "bugs": {
+    "url": "https://github.com/openclaw/skills/issues"
+  },
+  "homepage": "https://docs.openclaw.ai/skills/ui-nielsen-analysis",
+  "openclaw": {
+    "skill": true,
+    "name": "ui-nielsen-analysis",
+    "category": "design",
+    "emoji": "🎨",
+    "triggers": [
+      "分析ui",
+      "ui分析",
+      "尼尔森分析",
+      "标注分析",
+      "可视化分析",
+      "ui评审",
+      "设计分析"
+    ],
+    "requires": ["image"],
+    "capabilities": ["read", "write", "exec", "canvas"],
+    "config": {
+      "maxImageSize": 5242880,
+      "timeout": 30000,
+      "outputFormats": ["png", "jpg", "pdf", "md"]
+    }
+  }
+}

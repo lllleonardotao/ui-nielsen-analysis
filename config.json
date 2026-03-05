@@ -1,0 +1,169 @@
+{
+  "skill": {
+    "name": "ui-nielsen-analysis",
+    "version": "2.0.0",
+    "description": "专业UI尼尔森原则分析技能，支持可视化标注和详细评估报告",
+    "author": "OpenClaw AI Assistant",
+    "license": "MIT",
+    "category": "design",
+    "emoji": "🎨",
+    "enabled": true,
+    "autoStart": true
+  },
+  
+  "analysis": {
+    "principles": "nielsen-ten",
+    "scoring": {
+      "scale": 10,
+      "weighted": true,
+      "showWeight": true,
+      "showStatus": true
+    },
+    "output": {
+      "image": true,
+      "report": true,
+      "data": false,
+      "formats": ["png", "md"]
+    },
+    "performance": {
+      "maxImageSize": 5242880,
+      "timeout": 30000,
+      "cache": true,
+      "cacheTTL": 3600
+    }
+  },
+  
+  "visualization": {
+    "enabled": true,
+    "colors": {
+      "excellent": {
+        "border": "#4CAF50",
+        "fill": "#4CAF50",
+        "label": "✅ 优秀区域",
+        "description": "符合原则，设计良好"
+      },
+      "needs_improvement": {
+        "border": "#FFC107",
+        "fill": "#FFC107",
+        "label": "⚠️ 需要改进",
+        "description": "部分符合，需要优化"
+      },
+      "problem": {
+        "border": "#F44336",
+        "fill": "#F44336",
+        "label": "❌ 问题区域",
+        "description": "不符合原则，需要重做"
+      },
+      "suggestion": {
+        "border": "#2196F3",
+        "fill": "#2196F3",
+        "label": "💡 建议添加",
+        "description": "建议添加的新功能"
+      }
+    },
+    "opacity": 0.25,
+    "borderWidth": 3,
+    "fontSize": 14,
+    "lineHeight": 18,
+    "padding": 10,
+    "legend": {
+      "enabled": true,
+      "height": 300,
+      "position": "bottom"
+    }
+  },
+  
+  "report": {
+    "format": "markdown",
+    "includeSections": {
+      "basicInfo": true,
+      "principles": true,
+      "problemAreas": true,
+      "recommendations": true,
+      "designHighlights": true,
+      "roadmap": true
+    },
+    "output": {
+      "directory": "./reports",
+      "filenameTemplate": "UI分析报告_{date}_{name}",
+      "autoOpen": false
+    }
+  },
+  
+  "triggers": {
+    "keywords": [
+      "分析ui",
+      "ui分析",
+      "尼尔森分析",
+      "标注分析",
+      "可视化分析",
+      "ui评审",
+      "设计分析",
+      "界面分析",
+      "分析界面",
+      "ui评估"
+    ],
+    "requires": ["image"],
+    "response": {
+      "processing": "🎨 正在分析您的UI设计，请稍候...",
+      "success": "✅ 分析完成！以下是详细报告：",
+      "error": "❌ 分析失败，请检查图片格式或重试。",
+      "noImage": "📷 请先上传UI图片，然后发送\"分析ui\"进行标注分析。"
+    }
+  },
+  
+  "integration": {
+    "qqbot": {
+      "enabled": true,
+      "channel": "qqbot",
+      "targetFormat": "qqbot:c2c:{openid}",
+      "imageTag": "<qqimg>{path}</qqimg>",
+      "maxRetries": 3,
+      "retryDelay": 1000
+    },
+    "openclaw": {
+      "skillPath": "/root/.openclaw/workspace/skills/ui-nielsen-analysis-final",
+      "gatewayRestart": true,
+      "autoRegister": true
+    }
+  },
+  
+  "dependencies": {
+    "required": ["canvas", "sharp"],
+    "optional": ["markdown-pdf", "uuid", "moment"],
+    "nodeVersion": ">=16.0.0",
+    "memory": ">=512MB",
+    "storage": ">=100MB"
+  },
+  
+  "development": {
+    "debug": false,
+    "logLevel": "info",
+    "testMode": false,
+    "examples": {
+      "enabled": true,
+      "path": "./examples",
+      "sampleImage": "sample-ui.png",
+      "sampleReport": "sample-report.md"
+    }
+  },
+  
+  "updates": {
+    "autoCheck": true,
+    "checkInterval": 86400000,
+    "notify": true,
+    "backup": true
+  },
+  
+  "metadata": {
+    "created": "2026-03-05",
+    "updated": "2026-03-05",
+    "compatibility": {
+      "openclaw": ">=2026.2.0",
+      "node": ">=16.0.0"
+    },
+    "tags": ["ui", "ux", "nielsen", "analysis", "annotation", "design", "usability"],
+    "repository": "https://github.com/openclaw/skills/ui-nielsen-analysis",
+    "documentation": "https://docs.openclaw.ai/skills/ui-nielsen-analysis"
+  }
+}
